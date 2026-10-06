@@ -1,0 +1,35 @@
+# uosc-controls-modifier (ucm)
+
+MPV Dynamic Button State Manager for the uosc interface.
+
+It lets you define buttons with multiple **states** and switch between them on events:
+
+- Holding a modifier key ([inputevent](https://github.com/natural-harmonia-gropius/input-event))
+- Keys in `input.conf`
+- Property observers — fields referencing `[[property]]` update on the fly
+- Auto-profiles — e.g. different default buttons in fullscreen
+
+## Requirements
+
+- [MPV player](https://mpv.io/)
+- [uosc user interface](https://github.com/tomasklaen/uosc)
+- (optional) [inputevent](https://github.com/natural-harmonia-gropius/input-event) (but recommended)
+
+## Installation
+
+1. Copy the **`ucm/`** folder into your mpv `scripts` folder. MPV loads it as the script named **`ucm`**.
+2. Copy **`ucm.conf`** into `script-opts` (MPV only auto-reads `script-opts/<script-name>.conf`).
+3. Reference your buttons in `uosc.conf` with `button:<name>`.
+
+## Getting started
+
+1. Configure buttons in `ucm.conf` (the file starts with the full syntax and commented example buttons).
+2. Map states to modifier keys with `state_map`.
+3. Add `button:<name>` entries to `uosc.conf`.
+
+## Pages
+
+- [Button configuration](Button-configuration.html) — conf syntax, fields, fill-up, global options, coercion
+- [Placeholders](Placeholders.html) — `[[property]]`, `??` / `?!` / `!!`, `?(f)`, `?(p)`, `?(c)`, `UCM_NIL`
+- [Script messages](Script-messages.html) — everything other scripts / input.conf can send, and the replies
+- [Examples](Examples.html) — input.conf, auto-profiles, other-script snippets, button injection
