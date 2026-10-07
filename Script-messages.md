@@ -1,5 +1,3 @@
-# Script messages
-
 `ucm` registers script messages that can be triggered from `input.conf`, other scripts, or uosc button commands.
 
 ## For `input.conf` / general use
@@ -29,42 +27,36 @@ Recipient is the **calling script's name**; replies arrive back as `receive-<mes
 | `get-button` recipient button_name | One button as JSON (`receive-button`) |
 | `set-button` button_name button_json | Sets one button (`receive-button` reply with the button name) |
 | `get-state-map` recipient | The current `state_map` as JSON (`receive-state-map`) |
-| `set-state-map` new_map | Sets the `state_map` (`state:KEY,…`), re-parses new states and re-registers the inputevent bindings |
+| `set-state-map` new_map | Sets the `state_map` (`state:KEY,…`), re-parses the new states and re-registers the inputevent bindings (when inputevent is in use) |
 | `get-cycle-states` recipient | The `state_cycle_map` as JSON |
 | `set-cycle-states` new_states | Sets the `state_cycle_map` |
+| `swap-default` value button_name | Promotes the state whose `active` field carries the `[[<prop>?!value]]` marker (see [Placeholders](Placeholders#propertyvalue--swap-default-marker)) to the button's default state |
+| `cycle-prop-values` property | Cycles a `user-data/<property>` value-cycle property through its values |
 | `update-button` button_name | Re-translates one button (should be automatic; manual fallback) |
 
-### `swap-default` value button_name
+## Readiness (`ucm_ready` / `ucm-refresh-done`)
 
-Promotes the state whose field carries `[[<prop>?!value]]` (the `?!` placeholder) to the button's default state. See [Placeholders](Placeholders.html#property-value--swap-default-marker).
+`ucm` registers its handlers while scripts are loading. Messages sent **before** it is ready are dropped, so a script that drives ucm should wait:
 
-### `cycle-prop-values` property
+- **`ucm_ready`** — ucm has loaded and registered its handlers. Safe to send `set-state-map` after this.
+- **`ucm-refresh-done`** — ucm has finished pushing the current buttons to uosc. Safe to rely on button round-trips after this.
 
-Cycles a `user-data/<property>` value-cycle property through its values (registered per button that uses a `[[property!!values]]` placeholder).
+```lua
+mp.register_script_message('ucm_ready', function()
+    mp.commandv('script-message-to', 'ucm', 'set-state-map',
+        'state_1:default,state_2:MBTN_RIGHT,state_3:MBTN_MID')
+end)
+
+mp.register_script_message('ucm-refresh-done', function()
+    mp.commandv('script-message-to', 'ucm', 'get-button', script_name, 'example')
+end)
+```
+
+See [Examples](Examples) for the full injection pattern.
 
 ## Details and caveats
 
 - **Compact JSON** — script-message arguments are split on whitespace, so JSON payloads must be compact (no spaces). `mp.utils.format_json` output qualifies; pretty-printed JSON does not.
 - **`set-button` deep-copies** its payload before fill-up, so the sending script's tables are not mutated; unknown state names are logged, not silently dropped.
-- **`set-state-map`** makes new state names reachable by `set` / `cycle` immediately (it re-parses states); unlike `set-default`, it does re-bind the inputevent keys.
-- **`set`** maps the state to a `ucm_currstate` index (position in the cycle map) — `?(c)` displays it.
-- **Waiting for readiness** — a script that drives `ucm` should wait for the `ucm_ready` broadcast before sending `set-state-map`, and for `ucm-refresh-done` before relying on button round-trips. See `examples/ucm_inject_buttons.lua` for the full pattern.
-
-## Example
-
-Other script setting the state map and reading a button:
-
-```lua
-mp.commandv('script-message-to', 'ucm', 'set-state-map', 'state_1:default,state_2:MBTN_RIGHT,state_3:MBTN_MID,state_2:x')
-
-mp.commandv('script-message-to', 'ucm', 'get-button', script_name, 'alt_cycle')
-mp.register_script_message('receive-button', function(name, json)
-    print("name:", name, "json:", json)
-end)
-```
-
-Changing a button's content via key (input.conf, compact JSON):
-
-```
-ctrl+7 script-message-to ucm set-button new_button {"state_1":{"icon":"play_arrow","tooltip":"Play","command":"set pause no"},"state_2":{"icon":"pause","tooltip":"Pause","command":"set pause yes"}}
-```
+- **`set-state-map`** makes new state names reachable by `set` / `cycle` immediately (it re-parses states); unlike `set-default`, it does re-bind the inputevent keys (when inputevent is in use).
+- **`set`** maps the state to a `ucm_currstate` index (its position in the cycle map) — `?(c)` displays it.

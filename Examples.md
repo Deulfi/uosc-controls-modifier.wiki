@@ -1,5 +1,3 @@
-# Examples
-
 ## `state_map` variations (ucm.conf)
 
 ```
@@ -20,23 +18,19 @@ ctrl+3    script-message-to    ucm    cycle
 ctrl+4    script-message-to    ucm    cycle-back
 ```
 
-## Different default buttons in fullscreen vs. windowed mode (mpv.conf)
+## Per-profile button layouts
 
-Useful when you use modifier keys — the default state changes per mode and reverts with the modifier:
+Fullscreen, anime, music — different button sets per situation. That has its own page: [Per-profile button layouts](Profiles).
 
-```
-[fullscreen-profile]
-profile-cond=(function()if get("fullscreen") then mp.commandv("script-message-to", "ucm", "set-default","fullscreen") return true end end)()
+## uosc.conf controls
 
-[windowed-profile]
-profile-cond=(function() if not get("fullscreen") then mp.commandv("script-message-to", "ucm", "revert-default") return true end end)()
-```
-
-## uosc.conf controls with example buttons
+The conf ships with 9 example buttons (commented out, `button1`…`button9`): `alt_control_items`, `alt_control_loop`, `alt_format`, `alt_resolution`, `alt_shuffle`, `alt_previous`, `alt_next`, `alt_cycle`, `audiodevice_button`. Reference the ones you want to show:
 
 ```
-controls=button:alt_control_items,button:alt_control_loop,gap,fullscreen,gap,button:alt_format,gap,<video>button:alt_resolution
+controls=button:alt_control_items,button:alt_control_loop,button:alt_format,button:alt_resolution,gap,button:alt_shuffle,button:alt_previous,button:alt_next,button:alt_cycle,gap,button:audiodevice_button,fullscreen,gap,<video>button:alt_resolution
 ```
+
+(`state_1` / `state_2` are just state names — you can name them anything; numbers are easier to keep in mind.)
 
 ## Interaction from other scripts
 
@@ -81,6 +75,6 @@ mp.register_script_message('ucm_ready', function()
 end)
 ```
 
-## Sponsorblock-style plugin
+## Sponsorblock plugin
 
-A minimal script that manages a ucm button itself: on `ucm_ready` it pushes the initial button (hidden), and on each `update-icon` message from the sponsorblock script it updates the icon, the badge (segment count) and pushes the button again via `set-button`.
+[`ucm_sponsorblock_minimal_plugin.lua`](https://github.com/Deulfi/uosc-controls-modifier/blob/main/examples/ucm_sponsorblock_minimal_plugin.lua) — a minimal script that manages a ucm button itself: on `ucm_ready` it pushes the initial button (hidden), and on each `update-icon` message from [mpv_sponsorblock_chapterized](https://github.com/Deulfi/mpv_sponsorblock_chapterized) it updates the icon, the badge (segment count) and pushes the button again via `set-button`.

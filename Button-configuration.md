@@ -1,5 +1,3 @@
-# Button configuration
-
 Buttons are defined in `ucm.conf` as `button1` … `button15` (15 slots, gaps allowed).
 Each button is a name followed by comma-separated states; each state is a name plus `@`-separated `key=value` fields separated by `:`.
 
@@ -8,7 +6,27 @@ Each button is a name followed by comma-separated states; each state is a name p
 button1=example,state_1@icon=list_alt:badge=1:active=true:tooltip=Files:command=script-message-to uosc open-file,state_2@icon=folder_open:tooltip=File Dialog:command=script-message-to uosc show-in-directory
 ```
 
-The buttons are referenced in `uosc.conf` with `button:<name>`:
+The same button, pushed from another script, is the same data as a compact JSON table (see [Script messages](Script-messages#readiness--waiting-for-ucm_ready-ucm-refresh-done)):
+
+```lua
+local button = {
+    state_1 = {
+        icon = "list_alt", badge = "1", active = true,
+        tooltip = "Files",
+        command = "script-message-to uosc open-file",
+    },
+    state_2 = {
+        icon = "folder_open",
+        tooltip = "File Dialog",
+        command = "script-message-to uosc show-in-directory",
+    },
+}
+mp.commandv('script-message-to', 'ucm', 'set-button', 'example', mp.utils.format_json(button))
+```
+
+State names are yours: `state_1` / `state_2` is just a convention (numbers are easy to keep in mind) — any name works.
+
+Buttons are referenced in `uosc.conf` with `button:<name>`:
 
 ```
 controls=button:alt_control_items,button:alt_control_loop,gap,fullscreen,gap,button:alt_format,gap,<video>button:alt_resolution
@@ -53,13 +71,13 @@ States missing fields inherit them from the button's **default state** (normally
 
 ## Global options (ucm.conf)
 
-- **`state_map`** — which state corresponds to which inputevent modifier key, e.g. `state_map=state_1:default,state_2:MBTN_RIGHT,state_3:MBTN_MID`. Without inputevent: `state_map=state_1,state_2,state_3`. Empty (`state_map=`): the first state of the first button becomes the default. Keys are registered with inputevent automatically.
+- **`state_map`** — which state corresponds to which inputevent modifier key, e.g. `state_map=state_1:default,state_2:MBTN_RIGHT,state_3:MBTN_MID`. Without inputevent: `state_map=state_1,state_2,state_3`. Empty (`state_map=`): the first state of the first button becomes the default. Modifier keys are registered with inputevent automatically (when it is in use).
 - **`state_cycle_map`** — states cycled by `cycle` / `cycle-back` / `?(c)`. The first entry is the intended default state.
 - **`resolution_mapping`** — `resolution:description` pairs for `?(p)` labels (defaults built in: HDTV, FHD, QHD, 4K, …).
 - **`video_types` / `audio_types` / `image_types`** — file types used by `?(f)` (defaults built in).
 - **`active_truthy_values`** — string values that count as true for `active` (default `yes,true,1,inf`).
 - **`revert_delay`** — extra delay in ms before the buttons revert after an inputevent modifier key is released (added to the 300 ms base).
-- **`supress_input_warnings_key`** — optional; if set, the inputevent binding for the `default` state uses this key instead of `default` (avoids inputevent warning about the generic key).
+- **`supress_input_warnings_key`** — optional; if set, the inputevent binding for the `default` state uses this key instead of `default` (avoids an inputevent warning about the generic key).
 
 ## Notes
 

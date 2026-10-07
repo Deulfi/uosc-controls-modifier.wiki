@@ -1,0 +1,32 @@
+# Per-profile button layouts
+
+The control bar can show a different set of buttons per situation — fullscreen, a media type (anime, music, …). The mechanism: an **auto-profile** changes ucm's default state, and all buttons follow.
+
+## Mechanism (mpv.conf)
+
+A profile's `profile-cond` runs when the profile activates and sends ucm a `set-default` / `revert-default` message:
+
+```
+[anime-profile]
+profile-cond=(function() if get("media_type") == "anime" then mp.commandv("script-message-to", "ucm", "set-default", "anime") return true end end)()
+
+[windowed-profile]
+profile-cond=(function() if not get("fullscreen") then mp.commandv("script-message-to", "ucm", "revert-default") return true end end)()
+```
+
+`revert-default` restores the **original** default state (the one from startup) — that's what puts the buttons back when you leave fullscreen. (The property in `profile-cond` is up to your setup; `fullscreen` is a regular mpv property, `media_type` is uosc's.)
+
+## What it can do
+
+Name a state per situation and switch every button to it with one message:
+
+```
+# ucm.conf
+state_map=state_1:default,state_2:fullscreen,state_3:anime,state_4:music
+```
+
+- **Anime** — subtitle/language buttons, a codec button.
+- **Music** — loop, shuffle.
+- **Fullscreen** — fewer, bigger buttons.
+
+When `[anime-profile]` activates, `set-default anime` runs and every button with an `anime` state switches to it; deactivate it and `revert-default` restores the windowed layout. Modifier keys still work on top — a held key still shows that modifier's state, and releasing reverts to the current default (which is now the profile's state).

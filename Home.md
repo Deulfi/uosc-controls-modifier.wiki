@@ -4,7 +4,7 @@ MPV Dynamic Button State Manager for the uosc interface.
 
 It lets you define buttons with multiple **states** and switch between them on events:
 
-- Holding a modifier key ([inputevent](https://github.com/natural-harmonia-gropius/input-event))
+- Holding a modifier key ([inputevent](https://github.com/natural-harmonia-gropius/inputevent))
 - Keys in `input.conf`
 - Property observers — fields referencing `[[property]]` update on the fly
 - Auto-profiles — e.g. different default buttons in fullscreen
@@ -29,7 +29,9 @@ It lets you define buttons with multiple **states** and switch between them on e
 
 ## Pages
 
-- [Button configuration](Button-configuration.html) — conf syntax, fields, fill-up, global options, coercion
-- [Placeholders](Placeholders.html) — `[[property]]`, `??` / `?!` / `!!`, `?(f)`, `?(p)`, `?(c)`, `UCM_NIL`
-- [Script messages](Script-messages.html) — everything other scripts / input.conf can send, and the replies
-- [Examples](Examples.html) — input.conf, auto-profiles, other-script snippets, button injection
+- [How it works](How-it-works) — what a state is, why placeholders exist (read this first)
+- [Button configuration](Button-configuration) — conf syntax, fields, fill-up, global options, coercion
+- [Placeholders](Placeholders) — `[[property]]`, `??` / `?!` / `!!`, `?(f)`, `?(p)`, `?(c)`, `UCM_NIL`
+- [Script messages](Script-messages) — everything other scripts / input.conf can send, and the replies
+- [Examples](Examples) — input.conf, other-script snippets, button injection
+- [Per-profile button layouts](Profiles) — different button sets per situation (fullscreen, anime, music)
