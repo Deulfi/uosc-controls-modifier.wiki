@@ -22,7 +22,7 @@ Extends the uosc control bar so a single button slot can show several states and
 
 1. Pick buttons in `ucm.conf` — it ships with 9 commented example buttons; uncomment the ones you want.
 2. Reference them in `uosc.conf` with `button:<name>`.
-3. Optionally, map states to modifier keys with `state_map` (needs inputevent).
+3. Optionally, map states to modifier keys with `state_map` (needs inputevent) — otherwise the button just shows its default state.
 
 ## Pages
 
