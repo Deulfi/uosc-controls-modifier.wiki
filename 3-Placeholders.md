@@ -66,7 +66,7 @@ Two built-in labels, resolved automatically from tracked properties (no property
 
 ## `?(c)` / `?(c-)` — state cycle
 
-- In any string field: shows the **current state index** — a number, the position of the current state in the `state_cycle_map` (the state in position 2 shows `2`, not the state name).
+- In any string field: shows the current state's position in `state_cycle_map` as a number (the state in position 2 shows `2`, not the state name).
 - As a `command`: `?(c)` sends `cycle`, `?(c-)` sends `cycle-back`.
 
 ```
