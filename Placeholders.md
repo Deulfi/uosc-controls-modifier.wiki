@@ -46,11 +46,11 @@ state_3@icon=headphones:active=[[audio-device?!wasapi/{…}]]:tooltip=Audiodevic
 ```
 
 - `state_1` uses `??` — while `auto` is in use, it lights up passively.
-- `state_2` / `state_3` use `?!` — a script (e.g. a uosc audio button) sends `script-message-to ucm swap-default "wasapi/{…}" audiodevice`, the matching state becomes the default, and the button *shows* it until the next swap.
+- `state_2` / `state_3` use `?!` — a script (e.g. a uosc audio button) sends `script-message-to ucm swap-default wasapi/{…} audiodevice`, the matching state becomes the default, and the button *shows* it until the next swap.
 
 ## `[[property!!values]]` — value cycle
 
-Creates a `user-data/<property>` property (like mpv's `cycle-values`) and cycles it through `values` when the button is pressed.
+Creates a `user-data/<property>` property (like mpv's `cycle-values`) and cycles it through `values` when the button is pressed. The placeholder is rewritten as a reference to that `user-data` property, and the button's command gets `; script-message-to ucm cycle-prop-values user-data/<property> <values>` appended — so each press runs the original command and then advances to the next value (it starts at the first value).
 
 - Only the property name goes in the placeholder — `user-data/` is prepended automatically. Writing `[[user-data/name!!values]]` would produce `user-data/user-data/name`.
 - In an `active` field the button is active while the cycled value is in `active_truthy_values`.
@@ -64,7 +64,7 @@ state_1@icon=shuffle:active=[[uosc_shuffle!!no yes]]:tooltip=Shuffle:command=scr
 Two built-in labels, resolved automatically from tracked properties (no property reference needed):
 
 - `?(f)` — media file format label, derived from the file's type/codec (via `video_types` / `audio_types` / `image_types`). Empty when no file is loaded.
-- `?(p)` — resolution label from `resolution_mapping` (e.g. `1920x1080` → FHD).
+- `?(p)` — resolution label from `resolution_mapping` (e.g. `1920x1080` → FHD); without a mapping it shows the raw height (`1080p`).
 
 ## `?(c)` / `?(c-)` — state cycle
 

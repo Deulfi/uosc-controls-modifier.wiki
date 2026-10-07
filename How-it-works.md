@@ -1,5 +1,3 @@
-# How it works
-
 Plain-language overview. The other pages cover the syntax.
 
 ## What is a state?

@@ -8,13 +8,14 @@ A profile's `profile-cond` runs when the profile activates and sends ucm a `set-
 
 ```
 [anime-profile]
+# "media_type" = whatever property marks anime in your setup
 profile-cond=(function() if get("media_type") == "anime" then mp.commandv("script-message-to", "ucm", "set-default", "anime") return true end end)()
 
 [windowed-profile]
 profile-cond=(function() if not get("fullscreen") then mp.commandv("script-message-to", "ucm", "revert-default") return true end end)()
 ```
 
-`revert-default` restores the **original** default state (the one from startup) — that's what puts the buttons back when you leave fullscreen. (The property in `profile-cond` is up to your setup; `fullscreen` is a regular mpv property, `media_type` is uosc's.)
+`revert-default` restores the **original** default state (the one from startup) — that's what puts the buttons back when you leave fullscreen. (The property in `profile-cond` is up to your setup; `fullscreen` is a regular mpv property.)
 
 ## What it can do
 
@@ -22,7 +23,7 @@ Name a state per situation and switch every button to it with one message:
 
 ```
 # ucm.conf
-state_map=state_1:default,state_2:fullscreen,state_3:anime,state_4:music
+state_map=windowed:default,anime,music,fullscreen
 ```
 
 - **Anime** — subtitle/language buttons, a codec button.

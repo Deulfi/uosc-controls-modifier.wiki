@@ -7,7 +7,7 @@
 | `set` statename | All buttons with the given state show it; writes the current-state index to `user-data/ucm_currstate` |
 | `cycle` | Next state per `state_cycle_map` (writes `ucm_currstate`) |
 | `cycle-back` | Previous state (writes `ucm_currstate`) |
-| `set-default` statename | Marks a different state as the default; the new default moves to cycle position 1 (modifier-key bindings are not re-registered) |
+| `set-default` statename | Marks a different state as the default; it swaps its cycle position with the old default, and the modifier key that pointed at the old default now shows the new state (inputevent is not re-registered) |
 | `revert-default` | Restores the original default state (the one from startup) |
 
 ```
@@ -18,7 +18,7 @@ ctrl+4    script-message-to    ucm    cycle-back
 
 ## For other scripts
 
-Recipient is the **calling script's name**; replies arrive back as `receive-<message>` with the recipient as first argument.
+The first argument is the **calling script's name** (so the replies come back to you); replies arrive as `receive-<message>` with the payload as arguments.
 
 | Message | Effect |
 |---|---|
@@ -31,7 +31,7 @@ Recipient is the **calling script's name**; replies arrive back as `receive-<mes
 | `get-cycle-states` recipient | The `state_cycle_map` as JSON |
 | `set-cycle-states` new_states | Sets the `state_cycle_map` |
 | `swap-default` value button_name | Promotes the state whose `active` field carries the `[[<prop>?!value]]` marker (see [Placeholders](Placeholders#propertyvalue--swap-default-marker)) to the button's default state |
-| `cycle-prop-values` property | Cycles a `user-data/<property>` value-cycle property through its values |
+| `cycle-prop-values` property values… | Advances a `user-data/<property>` to the next value in the list (ucm appends this to the command of value-cycle buttons) |
 | `update-button` button_name | Re-translates one button (should be automatic; manual fallback) |
 
 ## Readiness (`ucm_ready` / `ucm-refresh-done`)

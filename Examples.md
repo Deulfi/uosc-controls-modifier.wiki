@@ -37,7 +37,7 @@ controls=button:alt_control_items,button:alt_control_loop,button:alt_format,butt
 Setting the state map (wait for `ucm_ready` first — see the inject example below):
 
 ```lua
-mp.commandv('script-message-to', 'ucm', 'set-state-map', 'state_1:default,state_2:MBTN_RIGHT,state_3:MBTN_MID,state_2:x')
+mp.commandv('script-message-to', 'ucm', 'set-state-map', 'state_1:default,state_2:MBTN_RIGHT,state_3:MBTN_MID')
 ```
 
 Reading a button (reply arrives as `receive-button`):

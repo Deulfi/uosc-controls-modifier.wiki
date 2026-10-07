@@ -6,7 +6,7 @@ Each button is a name followed by comma-separated states; each state is a name p
 button1=example,state_1@icon=list_alt:badge=1:active=true:tooltip=Files:command=script-message-to uosc open-file,state_2@icon=folder_open:tooltip=File Dialog:command=script-message-to uosc show-in-directory
 ```
 
-The same button, pushed from another script, is the same data as a compact JSON table (see [Script messages](Script-messages#readiness--waiting-for-ucm_ready-ucm-refresh-done)):
+The same button, pushed from another script, is the same data as a compact JSON table (see [Script messages](Script-messages)):
 
 ```lua
 local button = {
@@ -63,7 +63,7 @@ All fields are optional; a state inherits missing fields from the button's **def
 
 ## Fill-up (state inheritance)
 
-States missing fields inherit them from the button's **default state** (normally the first state, or the one named `default` in `state_map`).
+States missing fields inherit them from the button's **default state** (the state mapped to `default` in `state_map`; without a `state_map`, the first state of the first button).
 
 - Scalars are copied by value — states don't share references.
 - To *clear* a field in a non-default state, set it explicitly to `UCM_NIL` / `{}` (for badge) or an explicit value — omission means "inherit".
@@ -72,8 +72,8 @@ States missing fields inherit them from the button's **default state** (normally
 ## Global options (ucm.conf)
 
 - **`state_map`** — which state corresponds to which inputevent modifier key, e.g. `state_map=state_1:default,state_2:MBTN_RIGHT,state_3:MBTN_MID`. Without inputevent: `state_map=state_1,state_2,state_3`. Empty (`state_map=`): the first state of the first button becomes the default. Modifier keys are registered with inputevent automatically (when it is in use).
-- **`state_cycle_map`** — states cycled by `cycle` / `cycle-back` / `?(c)`. The first entry is the intended default state.
-- **`resolution_mapping`** — `resolution:description` pairs for `?(p)` labels (defaults built in: HDTV, FHD, QHD, 4K, …).
+- **`state_cycle_map`** — the order states are cycled through by `cycle` / `cycle-back` / `?(c)`; by default it's the states from `state_map`, in order.
+- **`resolution_mapping`** — `resolution:description` pairs for `?(p)` labels (empty by default — until you add mappings, `?(p)` shows the raw height like `1080p`).
 - **`video_types` / `audio_types` / `image_types`** — file types used by `?(f)` (defaults built in).
 - **`active_truthy_values`** — string values that count as true for `active` (default `yes,true,1,inf`).
 - **`revert_delay`** — extra delay in ms before the buttons revert after an inputevent modifier key is released (added to the 300 ms base).
