@@ -19,13 +19,12 @@ It lets you define buttons with multiple **states** and switch between them on e
 
 1. Copy the **`ucm/`** folder into your mpv `scripts` folder. MPV loads it as the script named **`ucm`**.
 2. Copy **`ucm.conf`** into `script-opts` (MPV only auto-reads `script-opts/<script-name>.conf`).
-3. Reference your buttons in `uosc.conf` with `button:<name>`.
 
 ## Getting started
 
-1. Configure buttons in `ucm.conf` (the file starts with the full syntax and commented example buttons).
-2. Map states to modifier keys with `state_map`.
-3. Add `button:<name>` entries to `uosc.conf`.
+1. Pick buttons in `ucm.conf` — it ships with 9 commented example buttons; uncomment the ones you want.
+2. Reference them in `uosc.conf` with `button:<name>`.
+3. Optionally, map states to modifier keys with `state_map` (needs inputevent).
 
 ## Pages
 

@@ -43,6 +43,7 @@ mp.commandv('script-message-to', 'ucm', 'set-state-map', 'state_1:default,state_
 Reading a button (reply arrives as `receive-button`):
 
 ```lua
+local script_name = 'my_script' -- your script's name, so the reply comes back to it
 mp.commandv('script-message-to', 'ucm', 'get-button', script_name, 'alt_cycle')
 mp.register_script_message('receive-button', function(name, json)
     print("name:", name, "json:", json)

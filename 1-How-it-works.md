@@ -6,11 +6,11 @@ A normal uosc button has one fixed icon and one fixed command. A **ucm button** 
 
 The control bar only fits so many buttons, and you rarely use every action at once. ucm lets you
 
-- put **several similar actions on one button** — the main one on the face, the rarer ones revealed when you need them,
+- put **several similar actions on one button** — the main one by default, the rarer ones revealed when you need them,
 - let a button **follow the player** — current resolution, current audio device, loop/shuffle on or off,
 - show a **different set of buttons per situation** — fullscreen, music, anime (hide the buttons you don't need, keep the bar minimal).
 
-## Switching states
+## Ways a button changes
 
 - **Keys** (the basic way — no extra tools needed) — a key in `input.conf` sends `set <state>` or `cycle` to ucm; the button shows that state and stays there.
 - **Modifier keys** (needs [inputevent](https://github.com/natural-harmonia-gropius/input-event)) — hold a modifier (e.g. right mouse button) and the button shows the state mapped to it; release and it reverts to the default (short delay).

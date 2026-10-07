@@ -71,7 +71,7 @@ States missing fields inherit them from the button's **default state** (the stat
 
 ## Global options (ucm.conf)
 
-- **`state_map`** — which state corresponds to which inputevent modifier key, e.g. `state_map=state_1:default,state_2:MBTN_RIGHT,state_3:MBTN_MID`. Without inputevent: `state_map=state_1,state_2,state_3`. Empty (`state_map=`): the first state of the first button becomes the default. Modifier keys are registered with inputevent automatically (when it is in use).
+- **`state_map`** — `state:KEY` pairs, e.g. `state_map=state_1:default,state_2:MBTN_RIGHT,state_3:MBTN_MID`. `default` is the state shown normally; the other keys are inputevent modifiers (hold them to see that state). Without inputevent: `state_map=state_1,state_2,state_3`. Empty (`state_map=`): the first state of the first button becomes the default. Modifier keys are registered with inputevent automatically (when it is in use).
 - **`state_cycle_map`** — the order states are cycled through by `cycle` / `cycle-back` / `?(c)`; by default it's the states from `state_map`, in order.
 - **`resolution_mapping`** — `resolution:description` pairs for `?(p)` labels (empty by default — until you add mappings, `?(p)` shows the raw height like `1080p`).
 - **`video_types` / `audio_types` / `image_types`** — file types used by `?(f)` (defaults built in).
