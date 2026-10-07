@@ -24,7 +24,7 @@ local button = {
 mp.commandv('script-message-to', 'ucm', 'set-button', 'example', mp.utils.format_json(button))
 ```
 
-State names are yours: `state_1` / `state_2` is just a convention (numbers are easy to keep in mind) — any name works.
+You can name states anything — `state_1` / `state_2` is just a convention (numbers are easy to keep in mind).
 
 Buttons are referenced in `uosc.conf` with `button:<name>`:
 

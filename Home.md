@@ -1,6 +1,6 @@
 # uosc-controls-modifier (ucm)
 
-MPV Dynamic Button State Manager for the uosc interface.
+Extends the uosc control bar so a single button slot can show several states and switch between them.
 
 It lets you define buttons with multiple **states** and switch between them on events:
 
@@ -13,7 +13,7 @@ It lets you define buttons with multiple **states** and switch between them on e
 
 - [MPV player](https://mpv.io/)
 - [uosc user interface](https://github.com/tomasklaen/uosc)
-- (optional) [inputevent](https://github.com/natural-harmonia-gropius/input-event) (but recommended)
+- [inputevent](https://github.com/natural-harmonia-gropius/input-event) — optional, but recommended
 
 ## Installation
 
