@@ -4,7 +4,7 @@ The control bar can show a different set of buttons per situation — fullscreen
 
 ## Mechanism (mpv.conf)
 
-A profile's `profile-cond` runs when the profile activates and sends ucm a `set-default` / `revert-default` message:
+A profile's `profile-cond` is a Lua expression mpv evaluates continuously — while it's truthy the profile is active. Put an IIFE inside to send ucm the message:
 
 ```
 [anime-profile]
@@ -15,7 +15,7 @@ profile-cond=(function() if get("media_type") == "anime" then mp.commandv("scrip
 profile-cond=(function() if not get("fullscreen") then mp.commandv("script-message-to", "ucm", "revert-default") return true end end)()
 ```
 
-`revert-default` restores the **original** default state (the one from startup) — that's what puts the buttons back when you leave fullscreen. (The property in `profile-cond` is up to your setup; `fullscreen` is a regular mpv property.)
+`revert-default` restores the **original** default state (the one from startup) — that's what puts the buttons back when you leave fullscreen. (The property in `profile-cond` is up to your setup; `fullscreen` is a regular mpv property.) The `not get("fullscreen")` profile fires its IIFE twice at mpv startup — harmless, `revert-default` is idempotent.
 
 ## What it can do
 
