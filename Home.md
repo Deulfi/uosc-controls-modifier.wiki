@@ -1,13 +1,11 @@
 # uosc-controls-modifier (ucm)
 
-Extends the uosc control bar so a single button slot can show several states and switch between them.
+Extends the uosc control bar so a single button slot can show several states and switch between them:
 
-It lets you define buttons with multiple **states** and switch between them on events:
-
-- Holding a modifier key ([inputevent](https://github.com/natural-harmonia-gropius/inputevent))
+- Holding a modifier key ([inputevent](https://github.com/natural-harmonia-gropius/input-event))
 - Keys in `input.conf`
 - Property observers — fields referencing `[[property]]` update on the fly
-- Auto-profiles — e.g. different default buttons in fullscreen
+- Auto-profiles — e.g. a different set of buttons in fullscreen
 
 ## Requirements
 

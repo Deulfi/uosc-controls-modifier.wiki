@@ -17,8 +17,6 @@ Plain reference — the field shows the property's current value and re-updates 
 - `tooltip=[[video-codec]]` — the tooltip shows the codec (e.g. `h264`)
 - `badge=[[playlist/count]]` — the badge shows the playlist count
 
-The property is observed automatically: fields referencing it re-substitute on every change.
-
 ## `[[property??value]]` — compare (active highlight)
 
 Resolves to `true` while `property == value`, else `false` — and in an `active` field that's exactly what lights the button up:
