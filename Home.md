@@ -27,8 +27,9 @@ Extends the uosc control bar so a single button slot can show several states and
 ## Pages
 
 - [How it works](1-How-it-works) — what a state is, why placeholders exist (read this first)
-- [Button configuration](2-Button-configuration) — conf syntax, fields, fill-up, global options, coercion
-- [Placeholders](3-Placeholders) — `[[property]]`, `??` / `?!` / `!!`, `?(f)`, `?(p)`, `?(c)`, `UCM_NIL`
-- [Script messages](4-Script-messages) — everything other scripts / input.conf can send, and the replies
-- [Examples](5-Examples) — input.conf, other-script snippets, button injection
-- [Per-profile button layouts](6-Profiles) — different button sets per situation (fullscreen, anime, music)
+- [Button configuration](2-Button-configuration) — conf syntax, fields, fill-up, coercion
+- [Global configuration](3-Configuration) — `state_map`, `state_cycle_map`, and the other script-level options
+- [Placeholders](4-Placeholders) — `[[property]]`, `??` / `?!` / `!!`, `?(f)`, `?(p)`, `?(c)`, `UCM_NIL`
+- [Script messages](5-Script-messages) — everything other scripts / input.conf can send, and the replies
+- [Examples](6-Examples) — input.conf, other-script snippets, button injection
+- [Per-profile button layouts](7-Profiles) — different button sets per situation (fullscreen, anime, music)

@@ -30,7 +30,7 @@ The first argument is the **calling script's name** (so the replies come back to
 | `set-state-map` new_map | Sets the `state_map` (`state:KEY,…`), re-parses the new states and re-registers the inputevent bindings (when inputevent is in use) |
 | `get-cycle-states` recipient | The `state_cycle_map` as JSON |
 | `set-cycle-states` new_states | Sets the `state_cycle_map` |
-| `swap-default` value button_name | Promotes the state whose `active` field carries the `[[<prop>?!value]]` marker (see [Placeholders](3-Placeholders#propertyvalue--swap-default-marker)) to the button's default state |
+| `swap-default` value button_name | Promotes the state whose `active` field carries the `[[<prop>?!value]]` marker (see [Placeholders](4-Placeholders#propertyvalue--swap-default-marker)) to the button's default state |
 | `cycle-prop-values` property values… | Advances a `user-data/<property>` to the next value in the list (ucm appends this to the command of value-cycle buttons) |
 | `update-button` button_name | Re-translates one button (should be automatic; manual fallback) |
 
@@ -52,7 +52,7 @@ mp.register_script_message('ucm-refresh-done', function()
 end)
 ```
 
-See [Examples](5-Examples) for the full injection pattern.
+See [Examples](6-Examples) for the full injection pattern.
 
 ## Details and caveats
 

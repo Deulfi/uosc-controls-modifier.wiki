@@ -4,7 +4,7 @@ The control bar can show a different set of buttons per situation — fullscreen
 
 ## Mechanism (mpv.conf)
 
-A profile's `profile-cond` is a Lua expression mpv evaluates continuously — while it's truthy the profile is active. Put an IIFE inside to send ucm the message:
+An [auto-profile](https://mpv.io/manual/stable/#profiles) is a standard mpv feature — a named set of settings that activates when a condition is true. Its `profile-cond` is a Lua expression mpv evaluates continuously; while it's truthy the profile is on. Put an IIFE inside to send ucm the message:
 
 ```
 [anime-profile]

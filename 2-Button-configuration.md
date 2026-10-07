@@ -6,7 +6,7 @@ Each button is a name followed by comma-separated states; each state is a name, 
 button1=example,state_1@icon=list_alt:badge=1:active=true:tooltip=Files:command=script-message-to uosc open-file,state_2@icon=folder_open:tooltip=File Dialog:command=script-message-to uosc show-in-directory
 ```
 
-The same button, pushed from another script, looks like a compact JSON table (see [Script messages](4-Script-messages)):
+The same button, pushed from another script, looks like a compact JSON table (see [Script messages](5-Script-messages)):
 
 ```lua
 local button = {
@@ -63,21 +63,35 @@ All fields are optional; a state inherits missing fields from the button's **def
 
 ## Fill-up (state inheritance)
 
-States missing fields inherit them from the button's **default state** (the state mapped to `default` in `state_map`; without a `state_map`, the first state of the first button).
+The most common button is one where several states all look the same but do different things. With fill-up you write the shared fields once (in the default state) and each extra state only names the field that changes — usually just the `command`:
 
+```conf
+# same icon + tooltip across all three states; each extra state is only a command
+state_1=icon=skip_next:tooltip=Jump:command=add 0
+state_2=command=add 5
+state_3=command=add 30
+```
+
+`state_2` and `state_3` don't repeat the `icon` or `tooltip` — they inherit them from `state_1` (the default state). That's the whole point: change the icon once and all three states follow, instead of editing three copies. Without inheritance you'd write the full button per state:
+
+```conf
+state_1=icon=skip_next:tooltip=Jump:command=add 0
+state_2=icon=skip_next:tooltip=Jump:command=add 5
+state_3=icon=skip_next:tooltip=Jump:command=add 30
+```
+
+So inheritance keeps each state short enough to read at a glance, and the shared look lives in one place.
+
+A few rules:
+
+- A state inherits from the button's **default state** (the one mapped to `default` in `state_map`; without a `state_map`, the first state of the first button).
 - Scalars are copied by value — states don't share references.
-- To *clear* a field in a non-default state, set it explicitly to `UCM_NIL` / `{}` (for badge) or an explicit value — omission means "inherit".
+- To *clear* a field in a non-default state, set it explicitly to `UCM_NIL` / `{}` (for badge) — omission means "inherit".
 - Buttons pushed via `set-button` are deep-copied, so the sending script's payload tables are never mutated.
 
-## Global options (ucm.conf)
+## Global options
 
-- **`state_map`** — `state:KEY` pairs, e.g. `state_map=state_1:default,state_2:MBTN_RIGHT,state_3:MBTN_MID`. `default` is the state shown normally; the other keys are inputevent modifiers (hold them to see that state). Without inputevent: `state_map=state_1,state_2,state_3`. Empty (`state_map=`): the first state of the first button becomes the default. Modifier keys are registered with inputevent automatically (when it is in use).
-- **`state_cycle_map`** — the order states are cycled through by `cycle` / `cycle-back` / `?(c)`; by default it's the states from `state_map`, in order.
-- **`resolution_mapping`** — `resolution:description` pairs for `?(p)` labels (empty by default — until you add mappings, `?(p)` shows the raw height like `1080p`).
-- **`video_types` / `audio_types` / `image_types`** — file types used by `?(f)` (defaults built in).
-- **`active_truthy_values`** — string values that count as true for `active` (default `yes,true,1,inf`).
-- **`revert_delay`** — extra delay in ms before the buttons revert after an inputevent modifier key is released (added to the 300 ms base).
-- **`supress_input_warnings_key`** — optional; if set, the inputevent binding for the `default` state uses this key instead of `default` (avoids an inputevent warning about the generic key).
+The script-level options (`state_map`, `state_cycle_map`, `revert_delay`, …) configure ucm as a whole, not one button — see [Global configuration](3-Configuration).
 
 ## Notes
 

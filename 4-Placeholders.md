@@ -1,4 +1,12 @@
-Placeholders make button fields dynamic. Any **string** field (`badge`, `tooltip`, `command`, `active`, …) can reference mpv properties; the field updates on the fly when the property changes.
+Placeholders make button fields dynamic. Any **string** field (`badge`, `tooltip`, `command`, `active`, …) can reference an mpv property, and the field updates on the fly whenever that property changes.
+
+**What a property is.** A property is a named piece of mpv's live state — the thing you'd read with `mp.get_property` in a script. The [manual lists them all](https://mpv.io/manual/stable/#properties): `media-title`, `volume`, `pause`, `loop-playlist`, `video-codec`, `audio-device`, and hundreds more. It's the same mechanism that makes **profiles** work — a profile just sets properties and the player reacts. A placeholder is ucm's side of that: it *reads* the property and drops the answer into a button field, so your buttons react the way mpv itself does.
+
+**Why it's powerful.** One line in the conf turns a static field into a live one that tracks the property for the whole video — no script, no event handlers:
+
+- `tooltip=[[video-codec]]` — the tooltip shows the current codec (`h264`, `hevc`, …).
+- `active=[[loop-playlist]]` — the button lights up only while loop-playlist is on.
+- `badge=[[playlist-count]]` — a badge with how many items are queued.
 
 | Notation | Meaning |
 |---|---|

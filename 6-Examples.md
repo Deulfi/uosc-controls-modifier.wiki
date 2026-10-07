@@ -20,7 +20,7 @@ ctrl+4    script-message-to    ucm    cycle-back
 
 ## Per-profile button layouts
 
-Fullscreen, anime, music — different button sets per situation. That has its own page: [Per-profile button layouts](6-Profiles).
+Fullscreen, anime, music — different button sets per situation. That has its own page: [Per-profile button layouts](7-Profiles).
 
 ## uosc.conf controls
 
