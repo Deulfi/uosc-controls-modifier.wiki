@@ -1,5 +1,5 @@
 Buttons are defined in `ucm.conf` as `button1` … `button15` (15 slots, gaps allowed).
-Each button is a name followed by comma-separated states; each state is a name plus `@`-separated `key=value` fields separated by `:`.
+Each button is a name followed by comma-separated states; each state is a name, then `@`, then `key=value` fields separated by `:`.
 
 ```
 # conf format: one line, states separated by commas, fields by @/:
