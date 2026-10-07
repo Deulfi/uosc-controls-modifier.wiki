@@ -77,4 +77,4 @@ state_1@icon=loop:tooltip=cycle states:badge=?(c):command=?(c)
 
 ## `UCM_NIL`
 
-The explicit-nil sentinel for clearing a field rather than inheriting it — see [Button configuration](Button-configuration#field-values-and-coercion). In JSON payloads (`set-button` / `set-buttons`) a `null` value is mapped to `UCM_NIL` automatically.
+The explicit-nil sentinel for clearing a field rather than inheriting it — see [Button configuration](2-Button-configuration#field-values-and-coercion). In JSON payloads (`set-button` / `set-buttons`) a `null` value is mapped to `UCM_NIL` automatically.

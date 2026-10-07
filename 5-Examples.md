@@ -20,7 +20,7 @@ ctrl+4    script-message-to    ucm    cycle-back
 
 ## Per-profile button layouts
 
-Fullscreen, anime, music — different button sets per situation. That has its own page: [Per-profile button layouts](Profiles).
+Fullscreen, anime, music — different button sets per situation. That has its own page: [Per-profile button layouts](6-Profiles).
 
 ## uosc.conf controls
 
@@ -66,8 +66,6 @@ The working reference is [`examples/ucm_inject_buttons.lua`](https://github.com/
 3. State names pushed by the script automatically become reachable by `set` / `cycle` — `set-state-map` re-parses states.
 
 ```lua
-local mp_utils = require('mp.utils')
-
 mp.register_script_message('ucm_ready', function()
     mp.commandv('script-message-to', 'ucm', 'set-state-map',
         'state_1:default,state_2:MBTN_RIGHT,state_3:MBTN_MID')

@@ -29,9 +29,9 @@ It lets you define buttons with multiple **states** and switch between them on e
 
 ## Pages
 
-- [How it works](How-it-works) — what a state is, why placeholders exist (read this first)
-- [Button configuration](Button-configuration) — conf syntax, fields, fill-up, global options, coercion
-- [Placeholders](Placeholders) — `[[property]]`, `??` / `?!` / `!!`, `?(f)`, `?(p)`, `?(c)`, `UCM_NIL`
-- [Script messages](Script-messages) — everything other scripts / input.conf can send, and the replies
-- [Examples](Examples) — input.conf, other-script snippets, button injection
-- [Per-profile button layouts](Profiles) — different button sets per situation (fullscreen, anime, music)
+- [How it works](1-How-it-works) — what a state is, why placeholders exist (read this first)
+- [Button configuration](2-Button-configuration) — conf syntax, fields, fill-up, global options, coercion
+- [Placeholders](3-Placeholders) — `[[property]]`, `??` / `?!` / `!!`, `?(f)`, `?(p)`, `?(c)`, `UCM_NIL`
+- [Script messages](4-Script-messages) — everything other scripts / input.conf can send, and the replies
+- [Examples](5-Examples) — input.conf, other-script snippets, button injection
+- [Per-profile button layouts](6-Profiles) — different button sets per situation (fullscreen, anime, music)

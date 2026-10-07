@@ -6,7 +6,7 @@ Each button is a name followed by comma-separated states; each state is a name p
 button1=example,state_1@icon=list_alt:badge=1:active=true:tooltip=Files:command=script-message-to uosc open-file,state_2@icon=folder_open:tooltip=File Dialog:command=script-message-to uosc show-in-directory
 ```
 
-The same button, pushed from another script, is the same data as a compact JSON table (see [Script messages](Script-messages)):
+The same button, pushed from another script, is the same data as a compact JSON table (see [Script messages](4-Script-messages)):
 
 ```lua
 local button = {
